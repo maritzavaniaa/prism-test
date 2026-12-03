@@ -1,0 +1,33 @@
+# Gerbang PII: dipakai sebagai required status check pada perlindungan cabang `main`.
+# Tujuan: membuktikan PR yang menambah PII tidak bisa di-merge (mitigasi T5), dan PR bersih bisa.
+#
+# PRISM diambil dari repo publik maritzavaniaa/PRISM pada tag beku v1.0.0 (tanpa pip, tanpa token).
+# `data/` dikecualikan karena berisi data uji rekaan yang memang penuh NIK (lihat README).
+# Harapan: hijau di `main`; merah pada PR yang menambah berkas berisi NIK di luar `data/`.
+name: gerbang-pii
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gerbang-pii:
+    name: gerbang-pii
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: maritzavaniaa/PRISM
+          ref: v1.0.0
+          path: .prism
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Pindai PII (kecuali data uji)
+        run: >-
+          PYTHONPATH=.prism/src python -m prism scan .
+          --exclude data --exclude .prism
