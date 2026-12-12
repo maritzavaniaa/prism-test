@@ -1,0 +1,5 @@
+Data kontak fiktif untuk demonstrasi PRISM.
+nama: Contoh Pengguna
+nik: 3171011503900042
+hp: 081298765432
+email: contoh@example.com
